@@ -1,0 +1,4 @@
+# Build output and the Equicord checkout made by tools/build-release.ps1
+.build/
+release/
+node_modules/

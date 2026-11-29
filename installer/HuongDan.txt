@@ -1,0 +1,52 @@
+MEDIAPANEL CHO DISCORD
+======================
+
+Trình phát nhạc ngay dưới ô nhắn tin của Discord: nút điều khiển Spotify / YouTube,
+lời bài hát chạy theo nhạc, đĩa than quay, sóng nhạc. Gói này là Equicord (bản mod
+Discord) đã build sẵn kèm plugin MediaPanel, không cần cài Git hay Node.
+
+Cần có: Windows 10/11 và Discord bản cài đặt trên máy (không phải Discord trên web).
+
+
+CÀI ĐẶT
+-------
+1. Giải nén HẾT file zip ra một thư mục (đừng chạy thẳng trong file zip).
+2. Bấm đúp CaiDat.bat.
+   - Nếu Windows hiện "Windows protected your PC": bấm "More info" rồi "Run anyway".
+3. Discord sẽ tự tắt rồi mở lại. Vào một kênh chat, bật nhạc trên Spotify hoặc
+   YouTube (Edge/Chrome) là thấy thanh nhạc dưới ô nhắn tin.
+
+Sau khi cài có thể xoá thư mục giải nén, Equicord đã được chép vào
+%APPDATA%\MediaPanelEquicord. Khi Discord tự cập nhật, Equicord tự gắn lại.
+
+
+CÁCH DÙNG
+---------
+- Vạch xanh trên cùng thanh nhạc: bấm/kéo để tua.
+- Nút lời bài hát (hoặc bấm đúp câu đang hát): mở khung lời đầy đủ.
+- Nút loa: bấm để hiện thanh kéo âm lượng (cuộn chuột trên nút loa cũng chỉnh được). Bấm ra ngoài để đóng.
+- Nút ▾: thu thanh nhạc thành một dòng mỏng, ▴ để mở lại.
+- Nút ⋯ (mọi thứ khác gộp ở đây): tua lùi / tua tới, trộn bài, chia sẻ bài, chép lời, cửa sổ karaoke,
+  tuỳ chỉnh nhanh, chuyển trình phát lên khung bên trái, ngôn ngữ, ẩn trình phát cho tới bài sau.
+- Chia sẻ (trong menu ⋯): chèn "Đang nghe … + link" vào ô nhắn tin (bấm Enter nếu muốn gửi).
+- Cửa sổ karaoke: lời bài hát nổi trên mọi ứng dụng, vẫn chạy đúng nhạc khi Discord thu nhỏ. Kéo để di chuyển.
+- Lời chạy lệch nhạc: trong khung lời bấm − / + để chỉnh 0,5 giây mỗi lần, plugin nhớ cho từng bài.
+- Lệnh chat: /np gửi bài đang nghe (kèm link) vào kênh.
+- Cửa sổ Discord tự nhớ kích thước và vị trí, mở lại y như lần trước (tắt được trong phần tuỳ chỉnh plugin).
+- Tuỳ chỉnh: User Settings > Equicord > Plugins > MediaPanel.
+
+
+GỠ CÀI ĐẶT
+----------
+Bấm đúp GoCaiDat.bat. Discord trở về bản gốc.
+
+
+LƯU Ý
+-----
+- Mod Discord trái với điều khoản của Discord. Hiếm khi bị khoá tài khoản vì mod giao
+  diện, nhưng hãy tự cân nhắc.
+- Bản này không tự cập nhật Equicord (đã tắt trình cập nhật). Muốn bản mới thì xin gói mới rồi chạy lại CaiDat.bat.
+- Nếu trước đó đã cài Vencord/Equicord, CaiDat.bat sẽ chuyển sang dùng bản này. Cài đặt và plugin
+  của Equicord cũ vẫn giữ nguyên (nằm trong %APPDATA%\Equicord).
+- Mã nguồn: plugin nằm trong thư mục source\mediaPanel.desktop, Equicord ở
+  https://github.com/Equicord/Equicord (giấy phép GPL-3.0).

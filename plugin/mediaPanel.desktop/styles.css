@@ -1,0 +1,1385 @@
+@property --vc-mediapanel-accent {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1db954;
+}
+
+.vc-mediapanel-root {
+    --vc-mediapanel-accent: #1db954;
+
+    padding: 6px 8px 5px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.vc-mediapanel-info {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+}
+
+.vc-mediapanel-cover {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    object-fit: cover;
+    cursor: pointer;
+    background: var(--background-mod-strong, rgb(255 255 255 / 6%));
+}
+
+.vc-mediapanel-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.vc-mediapanel-title,
+.vc-mediapanel-artist {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vc-mediapanel-title {
+    height: 19px;
+    line-height: 19px;
+    color: var(--header-primary, var(--text-strong));
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.vc-mediapanel-artist {
+    height: 16px;
+    line-height: 16px;
+    color: var(--header-secondary, var(--text-muted));
+    font-size: 11px;
+}
+
+.vc-mediapanel-app {
+    color: var(--vc-mediapanel-accent);
+    font-weight: 600;
+}
+
+/* Progress */
+
+.vc-mediapanel-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-mediapanel-progress span {
+    min-width: 30px;
+    text-align: center;
+}
+
+.vc-mediapanel-bar {
+    position: relative;
+    flex: 1;
+    padding: 5px 0;
+    touch-action: none;
+}
+
+.vc-mediapanel-bar.vc-mediapanel-seekable {
+    cursor: pointer;
+}
+
+.vc-mediapanel-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 12%);
+    overflow: hidden;
+    transition: height 0.1s;
+}
+
+.vc-mediapanel-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--vc-mediapanel-accent);
+    transform: translateX(-100%);
+    transition: transform 0.5s linear;
+}
+
+.vc-mediapanel-dragging .vc-mediapanel-fill {
+    transition: none;
+}
+
+.vc-mediapanel-knob {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.1s;
+    pointer-events: none;
+}
+
+.vc-mediapanel-seekable:hover .vc-mediapanel-track,
+.vc-mediapanel-dragging .vc-mediapanel-track {
+    height: 5px;
+}
+
+.vc-mediapanel-seekable:hover .vc-mediapanel-knob,
+.vc-mediapanel-dragging .vc-mediapanel-knob {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Buttons */
+
+.vc-mediapanel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+
+.vc-mediapanel-button {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--interactive-normal, var(--interactive-icon-default));
+    cursor: pointer;
+    transition: transform 0.08s, background-color 0.1s;
+}
+
+.vc-mediapanel-button:hover {
+    color: var(--interactive-hover, var(--interactive-icon-hover));
+    background: rgb(255 255 255 / 8%);
+}
+
+.vc-mediapanel-button:active:not(:disabled) {
+    transform: scale(0.88);
+}
+
+.vc-mediapanel-button:disabled {
+    opacity: 0.25;
+    cursor: default;
+    background: none;
+}
+
+.vc-mediapanel-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.vc-mediapanel-small {
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+}
+
+.vc-mediapanel-small .vc-mediapanel-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.vc-mediapanel-play {
+    background: var(--interactive-active, #fff);
+    color: #000;
+}
+
+.vc-mediapanel-play:hover {
+    background: var(--interactive-active, #fff);
+    color: #000;
+    transform: scale(1.06);
+}
+
+.vc-mediapanel-tools {
+    display: flex;
+    align-self: flex-start;
+    gap: 0;
+}
+
+.vc-mediapanel-hide {
+    width: 22px;
+    height: 22px;
+    opacity: 0.6;
+}
+
+.vc-mediapanel-hide:hover {
+    opacity: 1;
+}
+
+.vc-mediapanel-hide .vc-mediapanel-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-shuffle .vc-mediapanel-icon,
+.vc-mediapanel-controls .vc-mediapanel-shuffle .vc-mediapanel-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.vc-mediapanel-shuffle:disabled {
+    opacity: 0.35;
+}
+
+.vc-mediapanel-action {
+    opacity: 0.95;
+}
+
+.vc-mediapanel-on {
+    color: var(--vc-mediapanel-accent);
+    opacity: 1;
+}
+
+.vc-mediapanel-close:hover {
+    color: var(--status-danger, #f23f43);
+}
+
+.vc-mediapanel-collapse {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+}
+
+/* Volume */
+
+.vc-mediapanel-volume {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 2px;
+}
+
+.vc-mediapanel-volume.vc-mediapanel-disabled {
+    opacity: 0.4;
+}
+
+.vc-mediapanel-volume .vc-mediapanel-button {
+    width: 22px;
+    height: 22px;
+}
+
+.vc-mediapanel-volume .vc-mediapanel-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.vc-mediapanel-slider {
+    flex: 1;
+    height: 3px;
+    margin: 0;
+    appearance: none;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--vc-mediapanel-accent) var(--vc-mediapanel-vol), rgb(255 255 255 / 12%) var(--vc-mediapanel-vol));
+    cursor: pointer;
+}
+
+.vc-mediapanel-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.vc-mediapanel-vol-text {
+    width: 20px;
+    text-align: right;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Expanded */
+
+.vc-mediapanel-big-cover {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    margin: 0 auto 6px;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+    background: var(--background-mod-strong, rgb(255 255 255 / 6%));
+}
+
+/* Mini */
+
+.vc-mediapanel-mini {
+    padding: 4px 6px 0;
+}
+
+.vc-mediapanel-mini .vc-mediapanel-info {
+    gap: 6px;
+}
+
+.vc-mediapanel-cover-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+}
+
+.vc-mediapanel-mini .vc-mediapanel-button {
+    width: 22px;
+    height: 22px;
+}
+
+.vc-mediapanel-mini .vc-mediapanel-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.vc-mediapanel-mini-bar {
+    height: 2px;
+    margin: 4px -6px 0;
+    background: rgb(255 255 255 / 8%);
+    overflow: hidden;
+}
+
+.vc-mediapanel-mini-bar .vc-mediapanel-fill {
+    height: 100%;
+}
+
+/* Lyrics */
+
+.vc-mediapanel-lyric-now {
+    height: 14px;
+    line-height: 14px;
+    margin-top: 1px;
+    text-align: center;
+    font-size: calc(11px * var(--vc-mediapanel-lyric-scale, 1));
+    font-weight: 600;
+    color: var(--vc-mediapanel-accent);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.vc-mediapanel-lyrics {
+    position: relative;
+    height: 150px;
+    margin-top: 4px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+
+.vc-mediapanel-lyrics-empty {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.vc-mediapanel-line {
+    padding: 2px 4px;
+    text-align: center;
+    font-size: calc(12px * var(--vc-mediapanel-lyric-scale, 1));
+    line-height: 1.35;
+    color: var(--text-muted);
+    opacity: 0.6;
+    transition: opacity 0.2s, color 0.2s, transform 0.2s;
+}
+
+.vc-mediapanel-line.vc-mediapanel-past {
+    opacity: 0.4;
+}
+
+.vc-mediapanel-line.vc-mediapanel-active {
+    color: var(--vc-mediapanel-accent);
+    font-weight: 700;
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.vc-mediapanel-line.vc-mediapanel-plain {
+    opacity: 0.85;
+    color: var(--text-normal, #dbdee1);
+}
+
+.vc-mediapanel-line.vc-mediapanel-seekable {
+    cursor: pointer;
+}
+
+.vc-mediapanel-line.vc-mediapanel-seekable:hover {
+    opacity: 1;
+}
+
+.vc-mediapanel-sub {
+    font-size: calc(10px * var(--vc-mediapanel-lyric-scale, 1));
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+/* Bar under the message box */
+
+.vc-mediapanel-barhost {
+    container-type: inline-size;
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.vc-mediapanel-strip {
+    --vc-mediapanel-accent: #1db954;
+
+    position: relative;
+    margin: 0 8px 8px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 6%));
+    border-radius: 10px;
+    background: var(--background-secondary, rgb(255 255 255 / 4%));
+    overflow: hidden;
+}
+
+.vc-mediapanel-strip-progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    z-index: 1;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.vc-mediapanel-strip-progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: rgb(255 255 255 / 8%);
+    transition: height 0.1s;
+}
+
+.vc-mediapanel-strip-fill {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: var(--vc-mediapanel-accent);
+    transform: translateX(-100%);
+    transition: transform 0.5s linear, height 0.1s;
+}
+
+.vc-mediapanel-strip-progress.vc-mediapanel-seekable {
+    cursor: pointer;
+}
+
+.vc-mediapanel-strip-progress.vc-mediapanel-seekable:hover::before,
+.vc-mediapanel-strip-progress.vc-mediapanel-dragging::before,
+.vc-mediapanel-strip-progress.vc-mediapanel-seekable:hover .vc-mediapanel-strip-fill,
+.vc-mediapanel-strip-progress.vc-mediapanel-dragging .vc-mediapanel-strip-fill {
+    height: 5px;
+}
+
+.vc-mediapanel-strip-progress.vc-mediapanel-dragging .vc-mediapanel-strip-fill {
+    transition: none;
+}
+
+.vc-mediapanel-strip-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    padding: 3px 10px 0;
+}
+
+.vc-mediapanel-strip-cover {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--background-mod-strong, rgb(255 255 255 / 6%));
+}
+
+.vc-mediapanel-strip-text {
+    flex: 0 1 210px;
+    min-width: 110px;
+}
+
+.vc-mediapanel-strip-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    padding-top: 3px;
+    line-height: 20px;
+    max-height: 43px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--header-primary, var(--text-strong));
+    word-break: break-word;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-artist {
+    height: 18px;
+    line-height: 18px;
+    font-size: 12px;
+}
+
+.vc-mediapanel-strip-controls {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-button {
+    width: 34px;
+    height: 34px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-play {
+    width: 40px;
+    height: 40px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-play .vc-mediapanel-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-small {
+    width: 30px;
+    height: 30px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-small .vc-mediapanel-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.vc-mediapanel-strip-lyrics {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+
+.vc-mediapanel-strip-now,
+.vc-mediapanel-strip-next {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.vc-mediapanel-strip-now {
+    height: calc(25px * var(--vc-mediapanel-lyric-scale, 1));
+    line-height: calc(25px * var(--vc-mediapanel-lyric-scale, 1));
+    font-size: calc(16px * var(--vc-mediapanel-lyric-scale, 1));
+    font-weight: 700;
+    color: var(--vc-mediapanel-accent);
+}
+
+.vc-mediapanel-strip-now.vc-mediapanel-seekable {
+    cursor: pointer;
+}
+
+.vc-mediapanel-strip-next {
+    height: calc(17px * var(--vc-mediapanel-lyric-scale, 1));
+    line-height: calc(17px * var(--vc-mediapanel-lyric-scale, 1));
+    font-size: calc(12px * var(--vc-mediapanel-lyric-scale, 1));
+    color: var(--text-muted);
+    opacity: 0.85;
+}
+
+.vc-mediapanel-strip-time {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Volume pop-up: opens above the volume button, drawn on the page so the bar does not clip it. */
+.vc-mediapanel-volume-pop {
+    --vc-mediapanel-accent: #1db954;
+
+    position: fixed;
+    z-index: 1002;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+    border-radius: 10px;
+    background: var(--background-floating, #111214);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+    transform: translateX(-50%);
+    color: var(--interactive-normal, #b5bac1);
+    animation: vc-mediapanel-pop 0.12s ease-out;
+}
+
+.vc-mediapanel-volume-pop .vc-mediapanel-slider {
+    flex: 0 0 130px;
+    width: 130px;
+}
+
+.vc-mediapanel-volume-pop .vc-mediapanel-vol-text {
+    width: 24px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes vc-mediapanel-pop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 4px);
+    }
+}
+
+.vc-mediapanel-strip .vc-mediapanel-tools {
+    flex-shrink: 0;
+    align-self: center;
+    gap: 2px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-tools {
+    align-items: center;
+    margin-left: 4px;
+    padding-left: 8px;
+    border-left: 1px solid color-mix(in srgb, var(--text-muted) 30%, transparent);
+}
+
+.vc-mediapanel-strip .vc-mediapanel-hide {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    opacity: 0.75;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-hide:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--text-muted) 20%, transparent);
+}
+
+.vc-mediapanel-strip .vc-mediapanel-hide.vc-mediapanel-on {
+    opacity: 1;
+}
+
+.vc-mediapanel-wide-actions {
+    display: none;
+    gap: 2px;
+}
+
+.vc-mediapanel-strip .vc-mediapanel-hide .vc-mediapanel-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Lyrics get the free space: extra parts only show when the chat is wide enough. */
+.vc-mediapanel-strip-time,
+.vc-mediapanel-strip-controls .vc-mediapanel-small {
+    display: none;
+}
+
+@container (width >= 1150px) {
+    .vc-mediapanel-strip-controls .vc-mediapanel-small {
+        display: flex;
+    }
+}
+
+@container (width >= 1300px) {
+    .vc-mediapanel-strip-time {
+        display: block;
+    }
+
+    .vc-mediapanel-wide-actions {
+        display: flex;
+    }
+}
+
+@container (width < 620px) {
+    .vc-mediapanel-strip-text {
+        flex-basis: 140px;
+    }
+}
+
+/* Collapsed bar: one thin line */
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-row {
+    gap: 10px;
+    height: 32px;
+    padding: 2px 6px 0 8px;
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-cover {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+}
+
+.vc-mediapanel-strip-line {
+    flex: 0 1 320px;
+    min-width: 80px;
+    line-height: 22px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+}
+
+.vc-mediapanel-strip-line-title {
+    font-weight: 600;
+    color: var(--header-primary, var(--text-strong));
+}
+
+.vc-mediapanel-strip-line-artist {
+    color: var(--text-muted);
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-now {
+    height: calc(22px * var(--vc-mediapanel-lyric-scale, 1));
+    line-height: calc(22px * var(--vc-mediapanel-lyric-scale, 1));
+    font-size: calc(13px * var(--vc-mediapanel-lyric-scale, 1));
+}
+
+.vc-mediapanel-strip-hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-controls {
+    gap: 0;
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-button,
+.vc-mediapanel-strip-collapsed .vc-mediapanel-hide {
+    width: 26px;
+    height: 26px;
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-icon,
+.vc-mediapanel-strip-collapsed .vc-mediapanel-hide .vc-mediapanel-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-progress::before,
+.vc-mediapanel-strip-collapsed .vc-mediapanel-strip-fill {
+    height: 2px;
+}
+
+/* Lyrics panel opened from the bar */
+
+.vc-mediapanel-side.vc-mediapanel-above {
+    padding: 8px 8px 6px 10px;
+}
+
+.vc-mediapanel-above .vc-mediapanel-side-title {
+    font-size: 12px;
+}
+
+.vc-mediapanel-above .vc-mediapanel-line {
+    padding: 3px 8px;
+    font-size: calc(14px * var(--vc-mediapanel-lyric-scale, 1));
+}
+
+.vc-mediapanel-above .vc-mediapanel-sub {
+    font-size: calc(12px * var(--vc-mediapanel-lyric-scale, 1));
+}
+
+/* Side lyrics panel */
+
+.vc-mediapanel-side {
+    --vc-mediapanel-accent: #1db954;
+
+    position: fixed;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 6px 6px 4px 8px;
+    border: 1px solid var(--border-subtle, rgb(255 255 255 / 8%));
+    border-radius: 10px;
+    background: var(--background-floating, var(--background-base-lowest, #111214));
+    box-shadow: 0 6px 20px rgb(0 0 0 / 40%);
+    animation: vc-mediapanel-side-in 0.15s ease-out;
+}
+
+@keyframes vc-mediapanel-side-in {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+}
+
+.vc-mediapanel-side-head {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.vc-mediapanel-side-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--header-secondary, var(--text-muted));
+}
+
+.vc-mediapanel-side .vc-mediapanel-lyrics {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    margin-top: 2px;
+}
+
+/* Lyrics offset control in the lyrics panel header. */
+
+.vc-mediapanel-offset {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 6%);
+}
+
+.vc-mediapanel-offset-step,
+.vc-mediapanel-offset-value {
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.vc-mediapanel-offset-step {
+    font-weight: 700;
+}
+
+.vc-mediapanel-offset-value {
+    min-width: 38px;
+    padding: 0 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-mediapanel-offset-step:hover,
+.vc-mediapanel-offset-value:hover {
+    color: var(--interactive-hover, var(--text-normal));
+    background: rgb(255 255 255 / 8%);
+}
+
+.vc-mediapanel-offset-set {
+    color: var(--vc-mediapanel-accent);
+    font-weight: 600;
+}
+
+/* Animations: record, equalizer, notes. They only move while the player has the playing class. */
+
+.vc-mediapanel-disc {
+    position: relative;
+    width: 72px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.vc-mediapanel-sleeve {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--background-mod-strong, #2b2d31);
+    box-shadow: 3px 0 8px rgb(0 0 0 / 45%);
+}
+
+.vc-mediapanel-vinyl-slot {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vc-mediapanel-playing .vc-mediapanel-vinyl-slot {
+    transform: translateX(24px);
+}
+
+.vc-mediapanel-vinyl {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: repeating-radial-gradient(circle at center, #121212 0 1.2px, #232323 1.2px 2.6px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%), 0 1px 5px rgb(0 0 0 / 55%);
+    animation: vc-mediapanel-spin 3.6s linear infinite paused;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-vinyl {
+    animation-play-state: running;
+}
+
+/* Light streaks so the spin is easy to see. */
+.vc-mediapanel-vinyl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 50%;
+    background: conic-gradient(transparent 0 35deg, rgb(255 255 255 / 14%) 55deg, transparent 75deg 215deg, rgb(255 255 255 / 9%) 235deg, transparent 255deg);
+}
+
+/* Spindle hole. */
+.vc-mediapanel-vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 45%;
+    z-index: 3;
+    border-radius: 50%;
+    background: #0b0b0b;
+}
+
+.vc-mediapanel-vinyl-label {
+    position: absolute;
+    inset: 30%;
+    z-index: 1;
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.vc-mediapanel-disc-small {
+    width: 24px;
+    height: 24px;
+}
+
+.vc-mediapanel-disc-small .vc-mediapanel-vinyl-slot {
+    inset: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-disc-small .vc-mediapanel-vinyl-slot {
+    transform: none;
+}
+
+.vc-mediapanel-disc-small .vc-mediapanel-vinyl-label {
+    inset: 22%;
+    width: 56%;
+    height: 56%;
+}
+
+@keyframes vc-mediapanel-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating notes from the record. */
+.vc-mediapanel-notes {
+    position: absolute;
+    top: 0;
+    left: 44px;
+    z-index: 3;
+    width: 30px;
+    height: 48px;
+    pointer-events: none;
+}
+
+.vc-mediapanel-notes i {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--vc-mediapanel-accent);
+    opacity: 0;
+    text-shadow: 0 0 6px color-mix(in srgb, var(--vc-mediapanel-accent) 60%, transparent);
+}
+
+.vc-mediapanel-playing .vc-mediapanel-notes i {
+    animation: vc-mediapanel-note 3.2s ease-out infinite;
+}
+
+.vc-mediapanel-notes i:nth-child(2) {
+    left: 16px;
+    font-size: 10px;
+    animation-delay: 0.8s !important;
+}
+
+.vc-mediapanel-notes i:nth-child(3) {
+    left: 2px;
+    font-size: 11px;
+    animation-delay: 1.6s !important;
+}
+
+.vc-mediapanel-notes i:nth-child(4) {
+    left: 12px;
+    font-size: 13px;
+    animation-delay: 2.4s !important;
+}
+
+@keyframes vc-mediapanel-note {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.6) rotate(0);
+    }
+
+    20% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(12px, -42px) scale(1.1) rotate(18deg);
+    }
+}
+
+/* Equalizer bars. */
+.vc-mediapanel-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    width: 13px;
+    height: 11px;
+    margin-right: 6px;
+    vertical-align: -1px;
+}
+
+.vc-mediapanel-eq i {
+    flex: 1;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--vc-mediapanel-accent);
+    transform: scaleY(0.25);
+    transform-origin: bottom;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-eq i {
+    animation: vc-mediapanel-eq 0.9s ease-in-out infinite alternate;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-eq i:nth-child(2) {
+    animation-duration: 0.7s;
+    animation-delay: -0.3s;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-eq i:nth-child(3) {
+    animation-duration: 1.1s;
+    animation-delay: -0.5s;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-eq i:nth-child(4) {
+    animation-duration: 0.8s;
+    animation-delay: -0.15s;
+}
+
+@keyframes vc-mediapanel-eq {
+    0% {
+        transform: scaleY(0.2);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        transform: scaleY(0.45);
+    }
+}
+
+/* New lyric line slides in. */
+.vc-mediapanel-anim .vc-mediapanel-strip-now {
+    animation: vc-mediapanel-lyric-in 0.35s ease-out;
+}
+
+@keyframes vc-mediapanel-lyric-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+/* Glowing dot at the head of the progress line. */
+.vc-mediapanel-anim .vc-mediapanel-strip-fill::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--vc-mediapanel-accent);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--vc-mediapanel-accent) 70%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.vc-mediapanel-anim.vc-mediapanel-playing .vc-mediapanel-strip-fill::after {
+    opacity: 1;
+    animation: vc-mediapanel-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes vc-mediapanel-glow {
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-mediapanel-anim *,
+    .vc-mediapanel-anim *::before,
+    .vc-mediapanel-anim *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Long lines scroll back and forth instead of being cut off. */
+
+.vc-mediapanel-marquee {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: -4px;
+    padding-top: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+.vc-mediapanel-marquee-text {
+    display: inline-block;
+}
+
+.vc-mediapanel-marquee-on {
+    mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+.vc-mediapanel-marquee-on .vc-mediapanel-marquee-text {
+    animation: vc-mediapanel-marquee var(--vc-mediapanel-marquee, 6s) ease-in-out infinite alternate;
+}
+
+@keyframes vc-mediapanel-marquee {
+    0%,
+    15% {
+        transform: translateX(0);
+    }
+
+    85%,
+    100% {
+        transform: translateX(var(--vc-mediapanel-shift, 0));
+    }
+}
+
+.vc-mediapanel-strip-now {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vc-mediapanel-strip-now .vc-mediapanel-eq {
+    flex: none;
+}
+
+.vc-mediapanel-strip-now .vc-mediapanel-marquee {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-mediapanel-marquee-on .vc-mediapanel-marquee-text {
+        animation: none;
+    }
+}
+
+/* Accent color fades between songs. */
+.vc-mediapanel-root,
+.vc-mediapanel-strip,
+.vc-mediapanel-side {
+    transition: --vc-mediapanel-accent 0.9s ease;
+}
+
+/* Ambient light: a soft wash of the song's color from the left of the bar. */
+.vc-mediapanel-strip.vc-mediapanel-anim {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--vc-mediapanel-accent) 18%, transparent), transparent 55%);
+}
+
+/* Follow the user's theme: same background and border as the message box above. */
+.vc-mediapanel-strip.vc-mediapanel-themed {
+    border-color: var(--vc-mediapanel-border, var(--border-subtle, rgb(255 255 255 / 6%)));
+    background-color: var(--vc-mediapanel-bg);
+    background-image: var(--vc-mediapanel-bg-image, none);
+}
+
+.vc-mediapanel-strip.vc-mediapanel-themed.vc-mediapanel-anim {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--vc-mediapanel-accent) 18%, transparent), transparent 55%), var(--vc-mediapanel-bg-image, none);
+}
+
+.vc-mediapanel-strip.vc-mediapanel-anim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(120px 60px at 40px 50%, color-mix(in srgb, var(--vc-mediapanel-accent) 22%, transparent), transparent 70%);
+    opacity: 0.4;
+    transition: opacity 0.6s;
+}
+
+.vc-mediapanel-strip.vc-mediapanel-anim.vc-mediapanel-playing::after {
+    animation: vc-mediapanel-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes vc-mediapanel-breathe {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.vc-mediapanel-strip-row {
+    position: relative;
+    z-index: 1;
+}
+
+/* Soft music bars along the bottom edge. */
+.vc-mediapanel-spectrum {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 16px;
+    padding: 0 10px;
+    opacity: 0.32;
+    pointer-events: none;
+}
+
+.vc-mediapanel-spectrum i {
+    flex: 0 0 5px;
+    height: 100%;
+    border-radius: 2px 2px 0 0;
+    background: var(--vc-mediapanel-accent);
+    transform: scaleY(0.08);
+    transform-origin: bottom;
+    animation: vc-mediapanel-eq 1s ease-in-out infinite alternate paused;
+}
+
+.vc-mediapanel-playing .vc-mediapanel-spectrum i {
+    animation-play-state: running;
+}
+
+/* Pulse ring around the play button. */
+.vc-mediapanel-anim .vc-mediapanel-play {
+    position: relative;
+}
+
+.vc-mediapanel-anim.vc-mediapanel-playing .vc-mediapanel-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--vc-mediapanel-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: vc-mediapanel-ring 1.8s ease-out infinite;
+}
+
+@keyframes vc-mediapanel-ring {
+    from {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.45);
+    }
+}
+
+/* A light sweeps along the progress line. */
+.vc-mediapanel-anim.vc-mediapanel-playing .vc-mediapanel-strip-fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent calc(50% - 40px), rgb(255 255 255 / 70%) 50%, transparent calc(50% + 40px));
+    animation: vc-mediapanel-shine 2.6s linear infinite;
+}
+
+@keyframes vc-mediapanel-shine {
+    from {
+        transform: translateX(calc((50 - var(--vc-mediapanel-p, 0)) * 1%));
+    }
+
+    to {
+        transform: translateX(calc(50% - 40px));
+    }
+}
+
+/* New song: title and artist slide in, the record drops onto the sleeve. */
+.vc-mediapanel-anim .vc-mediapanel-strip-text {
+    animation: vc-mediapanel-song-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes vc-mediapanel-song-in {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+.vc-mediapanel-anim .vc-mediapanel-sleeve {
+    transition: transform 0.25s;
+}
+
+.vc-mediapanel-anim .vc-mediapanel-disc:hover .vc-mediapanel-sleeve {
+    transform: rotate(-4deg) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-mediapanel-root,
+    .vc-mediapanel-strip,
+    .vc-mediapanel-side {
+        transition: none;
+    }
+
+    .vc-mediapanel-strip::after,
+    .vc-mediapanel-spectrum i,
+    .vc-mediapanel-play::after,
+    .vc-mediapanel-strip-fill::before {
+        animation: none !important;
+    }
+}
+
+/* The breathing glow is a large soft gradient; keep it on its own GPU layer. */
+.vc-mediapanel-strip.vc-mediapanel-anim::after {
+    will-change: opacity;
+}
