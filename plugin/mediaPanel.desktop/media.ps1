@@ -100,16 +100,41 @@ $asStream = [System.IO.WindowsRuntimeStreamExtensions].GetMethod("AsStreamForRea
 $T = "Windows.Media.Control.GlobalSystemMediaTransportControlsSession"
 $manager = Wait-Op ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([type]"${T}Manager")
 
-# Only Spotify and web browsers count (Firefox reports a hash instead of its name); other players are ignored.
-$allowed = "spotify|edge|chrome|firefox|308046B0AF4A39CB|opera|brave|vivaldi|coc"
+# Which players count: music apps always; web browsers only for YouTube and music sites.
+$musicApps = "spotify|applemusic|itunes|deezer|tidal|amazonmusic|amazon\.music|youtube-?music|foobar2000|aimp|musicbee|winamp|soundcloud|zingmp3|nhaccuatui"
+# Firefox reports a hash instead of its name.
+$browsers = "edge|chrome|firefox|308046B0AF4A39CB|opera|brave|vivaldi|coc"
+# Social and video sites that are not music. Matched only where a site puts its own name, so a YouTube song
+# called "TikTok Remix" still shows.
+$social = "tiktok|facebook|instagram|threads|twitter|reddit|twitch|messenger|zalo|discord|netflix|bilibili"
+$socialTitle = "(^|[\s|·•–—-])($social)(\.com)?\s*$"
+# A bare site name or web address in place of the artist ("www.facebook.com"), but not names like "Mr.Siro".
+$socialArtist = "^(www\.)?($social)(\.com)?$|^([\w-]+\.)+(com|net|org|vn|tv|me|io|gg)$"
+
+<#
+  YouTube, YouTube Music, Spotify web, SoundCloud, Zing MP3 and other music sites tell the browser the song and the
+  artist (channel). Facebook, TikTok and most other pages don't: the browser then reports only the page title with
+  no artist. So in a browser a session counts only when it has an artist and does not look like a social site.
+#>
+function Test-Session($x) {
+    if (-not $x) { return $false }
+    $app = $x.SourceAppUserModelId
+    if ($app -match $musicApps) { return $true }
+    if ($app -notmatch $browsers) { return $false }
+    try {
+        $p = Wait-Op ($x.TryGetMediaPropertiesAsync()) ([type]"${T}MediaProperties")
+    } catch { return $false }
+    $artist = "$($p.Artist)".Trim()
+    $title = "$($p.Title)".Trim()
+    return $artist -and $artist -notmatch $socialArtist -and $title -notmatch $socialTitle
+}
 
 function Get-Session {
-    $isAllowed = { param($x) $x -and $x.SourceAppUserModelId -match $allowed }
     $isPlaying = { param($x) "$($x.GetPlaybackInfo().PlaybackStatus)" -eq "Playing" }
     $current = $manager.GetCurrentSession()
-    if (-not (& $isAllowed $current)) { $current = $null }
+    if (-not (Test-Session $current)) { $current = $null }
     if ($current -and (& $isPlaying $current)) { return $current }
-    $sessions = @($manager.GetSessions() | Where-Object { & $isAllowed $_ })
+    $sessions = @($manager.GetSessions() | Where-Object { Test-Session $_ })
     $playing = $sessions | Where-Object { & $isPlaying $_ } | Select-Object -First 1
     if ($playing) { $playing } elseif ($current) { $current } else { $sessions | Select-Object -First 1 }
 }
