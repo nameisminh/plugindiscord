@@ -148,6 +148,45 @@ export async function searchLyrics(_: IpcMainInvokeEvent, params: Record<string,
     }));
 }
 
+export interface UnisonResult {
+    /** "ttml", "lrc" or "plain". */
+    format: string;
+    lyrics: string;
+    /** "richsync" when an LRC has each word timed. */
+    syncType: string | null;
+}
+
+const UNISON_PARAMS = ["song", "artist", "duration", "album"];
+
+/**
+ * Asks Unison, the community lyrics service Better Lyrics uses, by song and artist (it matches both exactly).
+ * Null when it has nothing; throws when it can't be reached, so a hiccup is not remembered as "no lyrics".
+ */
+export async function searchUnison(_: IpcMainInvokeEvent, params: Record<string, string>): Promise<UnisonResult | null> {
+    if (!params || typeof params !== "object") return null;
+    const query: Record<string, string> = { v: "" };
+    for (const key of UNISON_PARAMS) {
+        const value = params[key];
+        if (typeof value === "string" && value.length <= 300) query[key] = value;
+    }
+    if (!query.song || !query.artist) return null;
+
+    const res = await fetch("https://unison.betterlyrics.org/lyrics?" + new URLSearchParams(query), {
+        signal: AbortSignal.timeout(10_000),
+        headers: { "User-Agent": "MediaPanel (Equicord plugin)" }
+    });
+    if (res.status >= 500 || res.status === 429) throw new Error(`Unison ${res.status}`);
+    if (!res.ok) return null;
+    const body = await res.json() as { data?: { format?: unknown; lyrics?: unknown; syncType?: unknown; }; };
+    const data = body?.data;
+    if (typeof data?.lyrics !== "string" || !data.lyrics.trim()) return null;
+    return {
+        format: typeof data.format === "string" ? data.format : "",
+        lyrics: data.lyrics,
+        syncType: typeof data.syncType === "string" ? data.syncType : null
+    };
+}
+
 export interface TrackLookup {
     artwork: string | null;
     trackId: number | null;

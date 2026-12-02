@@ -8,7 +8,7 @@ import * as DataStore from "@api/DataStore";
 import { PluginNative } from "@utils/types";
 import { lodash, useEffect, useState } from "@webpack/common";
 
-import { getLyrics, LyricLine, searchTerm } from "./lyrics";
+import { getLyrics, LyricLine, ProviderKey, providerOrder, searchTerm } from "./lyrics";
 import type { TrackLookup } from "./native";
 import { settings } from "./settings";
 
@@ -36,12 +36,14 @@ export interface MediaState {
     info: MediaInfo;
     thumb: string | null;
     lyrics: LyricLine[] | null;
+    /** Where the lyrics came from. */
+    lyricsSource: ProviderKey | null;
     lyricsLoading: boolean;
     /** Seconds the lyrics are shifted for this song; positive shows lines earlier. */
     offset: number;
 }
 
-let state: MediaState = { info: {}, thumb: null, lyrics: null, lyricsLoading: false, offset: 0 };
+let state: MediaState = { info: {}, thumb: null, lyrics: null, lyricsSource: null, lyricsLoading: false, offset: 0 };
 const OFFSETS_KEY = "MediaPanel_lyricOffsets";
 const LOOKUP_LIMIT = 200;
 const songKey = (info: MediaInfo) => `${info.artist ?? ""}\u0000${info.title ?? ""}`;
@@ -107,7 +109,7 @@ function onTrackChange(info: MediaInfo) {
     trackTimers.forEach(clearTimeout);
     trackTimers = [];
     const loading = !!(info.active && info.title && settings.store.showLyrics);
-    set({ lyrics: null, lyricsLoading: loading, offset: 0 });
+    set({ lyrics: null, lyricsSource: null, lyricsLoading: loading, offset: 0 });
     if (!info.active || !info.title) return;
 
     const key = keyOf(info);
@@ -124,9 +126,13 @@ function onTrackChange(info: MediaInfo) {
     trackTimers.push(setTimeout(() => loadThumb(true), 2000));
 
     if (settings.store.showLyrics)
-        getLyrics(info.title, info.artist ?? "", info.duration ?? 0, params => Native.searchLyrics(params), (tracks, artist) => Native.localLyrics(tracks, artist))
+        getLyrics(info.title, info.artist ?? "", info.duration ?? 0, info.album ?? "", {
+            lrclib: params => Native.searchLyrics(params),
+            unison: params => Native.searchUnison(params),
+            local: (tracks, artist) => Native.localLyrics(tracks, artist)
+        }, providerOrder(settings.store.lyricsProviders))
             .then(
-                lyrics => { if (trackKey === key) set({ lyrics, lyricsLoading: false }); },
+                found => { if (trackKey === key) set({ lyrics: found?.lines ?? null, lyricsSource: found?.source ?? null, lyricsLoading: false }); },
                 () => { if (trackKey === key) set({ lyricsLoading: false }); }
             );
 }

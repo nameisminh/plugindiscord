@@ -19,6 +19,7 @@ import { nowPlayingText, npCommand, songLink } from "./commands";
 import { startFeatures, stopFeatures } from "./features";
 import { t } from "./i18n";
 import { displayTitle, isSynced } from "./lyrics";
+import { providerLabel } from "./providers";
 import { settings } from "./settings";
 import { getState, hasVolume, Native, positionOf, reloadLyrics, seek, send, setOffset, setVolume, startPolling, stopPolling, toggleShuffle, useMediaState } from "./store";
 
@@ -119,7 +120,7 @@ function placeSide(root: HTMLElement, host: Element): SidePlace {
 
 const APPS: [RegExp, string][] = [
     [/spotify/i, "Spotify"],
-    [/youtube/i, "YouTube Music"],
+    [/youtube|ytm/i, "YouTube Music"],
     [/chrome/i, "Chrome"],
     [/msedge/i, "Edge"],
     [/firefox/i, "Firefox"],
@@ -419,7 +420,7 @@ const ratioOf = (e: PointerEvent<HTMLDivElement>) => {
 
 function MediaPlayer() {
     const { layout, matchTheme, coverColor, spectrumBars, barCollapsed, animations, cleanTitles, showLyrics, lyricsSide, lyricsSize, overlay, mini } = settings.use(SETTING_KEYS);
-    const { info, thumb, lyrics, lyricsLoading, offset } = useMediaState();
+    const { info, thumb, lyrics, lyricsSource, lyricsLoading, offset } = useMediaState();
     const shownTitle = cleanTitles ? displayTitle(info.title ?? "", info.artist) : info.title;
     const [accent, setAccent] = useState<string | null>(null);
     useEffect(() => {
@@ -576,18 +577,22 @@ function MediaPlayer() {
 
     const [, tick] = useState(0);
     const lyricsSynced = isSynced(lyrics);
+    const wordTimed = !!lyrics?.some(l => l.words);
     useEffect(() => {
         if (!info.playing) return;
-        const id = setInterval(() => { if (!document.hidden) tick(n => n + 1); }, lyricsSynced && showLyrics ? 250 : 1000);
+        // Word-timed lyrics light up word by word, so they need a quicker tick than whole lines.
+        const ms = !lyricsSynced || !showLyrics ? 1000 : wordTimed ? 100 : 250;
+        const id = setInterval(() => { if (!document.hidden) tick(n => n + 1); }, ms);
         return () => clearInterval(id);
-    }, [info.playing, lyricsSynced, showLyrics]);
+    }, [info.playing, lyricsSynced, wordTimed, showLyrics]);
 
     const duration = info.duration ?? 0;
     const position = drag !== null ? drag * duration : positionOf(info);
 
     const synced = lyricsSynced;
     let current = -1;
-    if (lyrics && synced) for (let i = 0; i < lyrics.length && lyrics[i].time <= position + 0.3 + offset; i++) current = i;
+    const lyricTime = position + 0.3 + offset;
+    if (lyrics && synced) for (let i = 0; i < lyrics.length && lyrics[i].time <= lyricTime; i++) current = i;
 
     useEffect(() => {
         const box = lyricsBox.current;
@@ -644,10 +649,13 @@ function MediaPlayer() {
                     className={cl("line", { active: i === current, past: i < current, seekable: !!info.canSeek && synced, plain: !synced })}
                     onClick={info.canSeek && synced ? () => seek(line.time) : undefined}
                 >
-                    {line.text.split("^")[0] || "♪"}
+                    {i === current && line.words
+                        ? line.words.map((w, j) => <span key={j} className={cl("word", { sung: w.time <= lyricTime })}>{w.text}</span>)
+                        : line.text.split("^")[0] || "♪"}
                     {line.text.includes("^") && <div className={cl("sub")}>{line.text.split("^")[1]}</div>}
                 </div>
             ))}
+            {lyrics && lyricsSource && <div className={cl("lyrics-source")}>{t("lyricsFrom", { name: providerLabel(lyricsSource) })}</div>}
         </div>
     );
     const closeTitle = info.playing ? t("hideUntilNext") : t("hideUntilPlay");

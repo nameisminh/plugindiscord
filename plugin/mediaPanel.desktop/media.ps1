@@ -101,7 +101,7 @@ $T = "Windows.Media.Control.GlobalSystemMediaTransportControlsSession"
 $manager = Wait-Op ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([type]"${T}Manager")
 
 # Which players count: music apps always; web browsers only for YouTube and music sites.
-$musicApps = "spotify|applemusic|itunes|deezer|tidal|amazonmusic|amazon\.music|youtube-?music|foobar2000|aimp|musicbee|winamp|soundcloud|zingmp3|nhaccuatui"
+$musicApps = "spotify|applemusic|itunes|deezer|tidal|amazonmusic|amazon\.music|youtube-?music|ytm|foobar2000|aimp|musicbee|winamp|soundcloud|zingmp3|nhaccuatui"
 # Firefox reports a hash instead of its name.
 $browsers = "edge|chrome|firefox|308046B0AF4A39CB|opera|brave|vivaldi|coc"
 # Social and video sites that are not music. Matched only where a site puts its own name, so a YouTube song

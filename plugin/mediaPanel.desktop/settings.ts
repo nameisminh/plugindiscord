@@ -8,6 +8,8 @@ import { definePluginSettings } from "@api/Settings";
 import { OptionType } from "@utils/types";
 
 import { localized, option } from "./i18n";
+import { DEFAULT_PROVIDERS } from "./lyrics";
+import { ProviderList } from "./providers";
 
 export const settings = definePluginSettings({
     language: localized({
@@ -65,6 +67,11 @@ export const settings = definePluginSettings({
         description: "",
         default: true
     }, "setShowLyrics", "setShowLyricsDesc"),
+    lyricsProviders: {
+        type: OptionType.COMPONENT,
+        default: DEFAULT_PROVIDERS,
+        component: ProviderList
+    },
     lyricsSide: localized({
         type: OptionType.BOOLEAN,
         description: "",
